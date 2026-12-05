@@ -31,11 +31,11 @@ describe("Register", () => {
         .post("/users/register")
         .send({
             name: "fakeName12345",
-            email: "fake@test.com",
+            email: "fakeemail.com",
             password: "passworD1234"
         });
         
-        expect(res.statusCode).toBe(401);
+        expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
     });
 
@@ -43,12 +43,12 @@ describe("Register", () => {
         const res = await request(app)
         .post("/users/register")
         .send({
-            name: "fakename",
+            name: "ab",
             email: "fake@email.com",
             password: "passworD1234"
         });
 
-        expect(res.statusCode).tobe(401);
+        expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
     });
 
@@ -61,7 +61,7 @@ describe("Register", () => {
             password: "password"
         });
         
-        expect(res.statusCode).tobe(401);
+        expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
     });
 });
