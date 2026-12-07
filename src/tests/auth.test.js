@@ -66,21 +66,16 @@ describe("Register", () => {
 
     it("should reject invalid password", async() => { 
         const res = await request(app)
-        .post("/users/register")
-        .send({
-            name: "fakeName12345",
-            email: "fake@email.com",
-            password: "password"
-        });
+            .post("/users/register")
+            .send({
+                name: "fakeName12345",
+                email: "fake@email.com",
+                password: "password"
+            });
         
         expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
     });
-
-
-
-
-
 });
 
 afterAll(async () => {
