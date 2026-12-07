@@ -3,6 +3,18 @@ import app from "../app.js";
 import pool from "../database/db.js";
 
 describe("Auth", () => {
+    it("should accept valid login", async () => {
+        const res = await request(app)
+            .post("/users/login")
+            .send({
+                email: proccess.env.TEST_USER_EMAIL,
+                password: proccess.env.TEST_USER_PASSWORD
+            });
+        
+        expect(res.statusCode).toBe(200);
+        expect(res.body).toHaveProperty("token");
+    });
+
     it("should reject invalid login", async () => {
         const res = await request(app)
             .post("/users/login")
@@ -14,7 +26,7 @@ describe("Auth", () => {
         expect(res.statusCode).toBe(401);
         expect(res.body).toHaveProperty("error");
     });
-
+    
     it("should reject invalid login by missing fields", async () => {
         const res = await request(app)
         .post("/users/login")
@@ -64,6 +76,11 @@ describe("Register", () => {
         expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
     });
+
+
+
+
+
 });
 
 afterAll(async () => {
