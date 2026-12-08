@@ -7,12 +7,13 @@ describe("Auth", () => {
         const res = await request(app)
             .post("/users/login")
             .send({
-                email: proccess.env.TEST_USER_EMAIL,
-                password: proccess.env.TEST_USER_PASSWORD
+                email: process.env.TEST_USER_EMAIL,
+                password: process.env.TEST_USER_PASSWORD
             });
         
         expect(res.statusCode).toBe(200);
-        expect(res.body).toHaveProperty("token");
+        expect(res.body).toHaveProperty("accessTokenValue");
+        expect(res.body).toHaveProperty("refreshTokenValue");
     });
 
     it("should reject invalid login", async () => {
@@ -26,11 +27,11 @@ describe("Auth", () => {
         expect(res.statusCode).toBe(401);
         expect(res.body).toHaveProperty("error");
     });
-    
+
     it("should reject invalid login by missing fields", async () => {
         const res = await request(app)
-        .post("/users/login")
-        .send({});
+            .post("/users/login")
+            .send({});
 
         expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
@@ -40,12 +41,12 @@ describe("Auth", () => {
 describe("Register", () => {
     it("should reject invalid email", async () => {
         const res = await request(app)
-        .post("/users/register")
-        .send({
-            name: "fakeName12345",
-            email: "fakeemail.com",
-            password: "passworD1234"
-        });
+            .post("/users/register")
+            .send({
+                name: "fakeName12345",
+                email: "fakeemail.com",
+                password: "passworD1234"
+            });
         
         expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
@@ -54,11 +55,11 @@ describe("Register", () => {
     it("should reject invalid username", async () => {
         const res = await request(app)
         .post("/users/register")
-        .send({
-            name: "ab",
-            email: "fake@email.com",
-            password: "passworD1234"
-        });
+            .send({
+                name: "ab",
+                email: "fake@email.com",
+                password: "passworD1234"
+            });
 
         expect(res.statusCode).toBe(400);
         expect(res.body).toHaveProperty("error");
