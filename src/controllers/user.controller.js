@@ -89,20 +89,20 @@ export async function loginUser(req, res, next) {
       return res.status(401).json({ error: "Invalid credentials" });
     }
 
-    const accessTkn = accessToken({ id: user.id });
+    const accessTokenValue = accessToken({ id: user.id });
 
-    const refreshTkn = refreshToken({ id: user.id });
+    const refreshTokenValue = refreshToken({ id: user.id });
 
     await createRefreshToken(
       user.id,
-      refreshTkn,
+      refreshToken,
       new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
     );
 
     res.status(200).json({
       message: "Login successful",
-      accessTkn,
-      refreshTkn, 
+      accessTokenValue,
+      refreshTokenValue, 
       user: {
         id: user.id,
         name: user.name,
